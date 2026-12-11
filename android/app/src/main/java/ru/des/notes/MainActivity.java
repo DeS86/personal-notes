@@ -93,6 +93,7 @@ public final class MainActivity extends Activity {
     private boolean attachmentsExpanded;
     private boolean shareExpanded;
     private boolean filtersExpanded;
+    private boolean updateDialogShowing;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -120,6 +121,18 @@ public final class MainActivity extends Activity {
         readSharedLink(intent);
         if (!sharedToken.isEmpty()) renderSharedNote();
         if (!resetToken.isEmpty()) renderPasswordResetComplete();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (preferences == null) return;
+        String pendingUpdate = preferences.getString("pending_update_manifest", "");
+        if (pendingUpdate.isEmpty()) return;
+        preferences.edit().remove("pending_update_manifest").apply();
+        try {
+            JSONObject release = new JSONObject(pendingUpdate);
+            if (release.optInt("versionCode", 0) > installedVersionCode()) promptAppUpdate(release);
+        } catch (Exception ignored) { }
     }
 
     private void readResetLink(Intent intent) {
@@ -314,7 +327,7 @@ public final class MainActivity extends Activity {
         api.saveAccount(user);
         scheduleConfiguredSync();
         main.post(this::renderNotes);
-        io.execute(() -> { try { SyncManager.sync(getApplicationContext()); } catch (Exception ignored) { } });
+        io.execute(() -> { try { SyncManager.sync(getApplicationContext()); checkForAppUpdate(false); } catch (Exception ignored) { } });
     }
 
     private void renderPasswordResetRequest() {
@@ -692,7 +705,7 @@ public final class MainActivity extends Activity {
     private void requestSyncThen(Runnable after) {
         if (!saveCurrentLocal()) return;
         io.execute(() -> {
-            try { SyncManager.sync(getApplicationContext()); main.post(after); }
+            try { SyncManager.sync(getApplicationContext()); checkForAppUpdate(false); main.post(after); }
             catch (Exception e) { main.post(() -> showError(e)); }
         });
     }
@@ -703,6 +716,7 @@ public final class MainActivity extends Activity {
         io.execute(() -> {
             try {
                 SyncManager.SyncResult result = SyncManager.sync(getApplicationContext());
+                checkForAppUpdate(false);
                 offlineMode = false;
                 main.post(() -> {
                     if ("editor".equals(screen) && selected != null) { selected = store.note(selected.localId); renderEditor(); }
@@ -992,6 +1006,8 @@ public final class MainActivity extends Activity {
     }
 
     private void promptAppUpdate(JSONObject release) {
+        if (updateDialogShowing || isFinishing()) return;
+        updateDialogShowing = true;
         String version = release.optString("versionName", "новая версия");
         String notes = release.optString("releaseNotes", "Исправления и улучшения.");
         new AlertDialog.Builder(this)
@@ -999,7 +1015,13 @@ public final class MainActivity extends Activity {
                 .setMessage(notes + "\n\nОбновление сохранит приложение, заметки и настройки.")
                 .setNegativeButton("Позже", null)
                 .setPositiveButton("Скачать и обновить", (dialog, which) -> downloadAppUpdate(release))
+                .setOnDismissListener(dialog -> updateDialogShowing = false)
                 .show();
+    }
+
+    private int installedVersionCode() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
+        catch (Exception ignored) { return Integer.MAX_VALUE; }
     }
 
     private void downloadAppUpdate(JSONObject release) {

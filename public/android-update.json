@@ -1,1 +1,1 @@
-{"versionCode":7,"versionName":"1.6.0","minimumSdk":26,"apkFile":"personal-notes-android-v1.6.0.apk","sha256":"c84ee4acbabaa1937be936bd5c3bc60f4408c187138cad7ce97645e190ec8eeb","releaseNotes":"Уменьшены кнопки «ФАЙЛЫ К ЗАМЕТКЕ» и «ОБЩИЙ ДОСТУП»."}
+{"versionCode":8,"versionName":"1.7.0","minimumSdk":26,"apkFile":"personal-notes-android-v1.7.0.apk","sha256":"81db5c644a59dec11bbde07d3bd13f1d90294369c98d0d14b3aa772604cecc56","releaseNotes":"Обновление проверяется при синхронизации и при запуске. Кнопки «ФАЙЛЫ К ЗАМЕТКЕ» и «ОБЩИЙ ДОСТУП» стали меньше."}

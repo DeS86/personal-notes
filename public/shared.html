@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="__APP_BASE_PATH__/" />
+    <meta name="app-base-path" content="__APP_BASE_PATH__" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="description" content="Заметка, доступная по ссылке." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Общая заметка · Личные заметки</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=14" />
+    <script src="shared.js?v=4" defer></script>
+  </head>
+  <body class="shared-body-page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Личные заметки — главная"><span class="brand-symbol" aria-hidden="true">✳</span><span class="brand-name">Личные заметки</span></a>
+        <div class="topbar-caption"><span class="live-dot"></span><span id="shared-attribution">ДОСТУП ПО ССЫЛКЕ</span></div>
+      </div>
+    </header>
+    <main class="shared-page">
+      <div class="shared-loading" id="shared-loading" aria-live="polite">Открываем заметку…</div>
+      <article class="shared-note" id="shared-note" hidden>
+        <p class="eyebrow"><span>ОБЩАЯ ЗАМЕТКА</span><i></i><span>ТОЛЬКО ЧТЕНИЕ</span></p>
+        <h1 id="shared-title"></h1>
+        <p class="shared-meta" id="shared-meta"></p>
+        <div class="shared-content" id="shared-content"></div>
+        <section class="shared-attachments" id="shared-attachments" aria-labelledby="shared-attachments-title" hidden>
+          <h2 id="shared-attachments-title">Прикреплённые файлы</h2>
+          <ul class="attachment-list" id="shared-attachment-list"></ul>
+        </section>
+      </article>
+      <section class="shared-error" id="shared-error" hidden>
+        <p class="eyebrow"><span>ССЫЛКА НЕДЕЙСТВИТЕЛЬНА</span></p>
+        <h1>Заметка<br /><em>недоступна.</em></h1>
+        <p>Владелец мог отключить ссылку или удалить заметку.</p>
+        <a class="secondary-button" href="./">Открыть личные заметки <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="site-footer"><span>ЛИЧНЫЕ ЗАМЕТКИ</span><span>ПРОСМОТР ПО ССЫЛКЕ</span><span class="site-copyright">code by -=DeS=-</span></footer>
+  </body>
+</html>

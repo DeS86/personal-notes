@@ -1,0 +1,16 @@
+{
+  "name": "personal-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Локальное приложение заметок с авторизацией и SQLite",
+  "scripts": {
+    "start": "node server.js",
+    "create-superadmin": "node scripts/create-superadmin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.6"
+  }
+}

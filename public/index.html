@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="__APP_BASE_PATH__/" />
+    <meta name="app-base-path" content="__APP_BASE_PATH__" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="description" content="Личное пространство для заметок и мыслей." />
+    <title>Личные заметки</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=26" />
+    <script src="app.js?v=24" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Личные заметки — главная"><span class="brand-symbol" aria-hidden="true">✳</span><span class="brand-name">Личные заметки</span></a>
+        <div class="topbar-caption"><span class="live-dot"></span> ЛИЧНОЕ ПРОСТРАНСТВО</div>
+        <div class="topbar-account" id="topbar-account" hidden>
+          <span class="account-name" id="header-username"></span>
+          <span class="role-badge" id="header-role" hidden>SUPERADMIN</span>
+          <button class="quiet-button account-button" id="account-button" type="button" aria-label="Настройки аккаунта"><span class="account-button-label">Настройки</span><span class="account-button-icon" aria-hidden="true">⚙</span></button>
+          <button class="quiet-button" id="admin-button" type="button" hidden>Админка</button>
+          <button class="quiet-button" id="logout-button" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="app-loading" id="app-loading" role="status" aria-live="polite">ОТКРЫВАЕМ ВАШИ ЗАМЕТКИ…</div>
+      <section class="auth-view" id="auth-view" aria-labelledby="welcome-title" hidden>
+        <div class="auth-intro">
+          <p class="eyebrow"><span>ЗАПИСЫВАЙТЕ</span><i></i><span>ВОЗВРАЩАЙТЕСЬ</span></p>
+          <h1 id="welcome-title">Твои <em>заметки.</em></h1>
+          <p class="intro-copy">Пространство для идей, планов и случайных мыслей. Всё важное — в одном тихом месте.</p>
+          <div class="intro-graphic" aria-hidden="true">
+            <div class="graphic-orbit graphic-orbit-a"></div>
+            <div class="graphic-orbit graphic-orbit-b"></div>
+            <div class="graphic-core"></div>
+            <span class="graphic-note graphic-note-a">МЫСЛЬ</span>
+            <span class="graphic-note graphic-note-b">СОХРАНИТЬ</span>
+            <span class="graphic-star">✳</span>
+          </div>
+          <p class="local-note"><span aria-hidden="true">◉</span> Ваши заметки хранятся в локальной базе приложения.</p>
+          <a class="download-app-link" href="personal-notes-android-v1.4.0.apk" download="personal-notes-android-v1.4.0.apk">
+            <span class="download-app-icon" aria-hidden="true">↓</span>
+            <span><strong>Скачать приложение для Android</strong><small>APK · 73 КБ · Android 8 и новее</small></span>
+            <span class="download-app-arrow" aria-hidden="true">↗</span>
+          </a>
+          <details class="install-guide">
+            <summary>Как установить приложение</summary>
+            <ol>
+              <li>Скачайте APK на телефон Android.</li>
+              <li>Откройте скачанный файл и подтвердите установку.</li>
+              <li>Запустите «Личные заметки» и войдите в свой аккаунт.</li>
+            </ol>
+            <p>Если Android попросит разрешить установку для браузера, подтвердите запрос и снова откройте APK.</p>
+          </details>
+        </div>
+
+        <section class="auth-card" aria-label="Вход или регистрация">
+          <div class="auth-card-heading">
+            <p class="section-label" id="auth-label">ВАШЕ ПРОСТРАНСТВО</p>
+            <h2 id="auth-heading">С возвращением.</h2>
+          </div>
+          <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Выберите действие">
+            <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Войти</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Создать аккаунт</button>
+          </div>
+
+          <form class="auth-form" id="login-panel" role="tabpanel" aria-labelledby="login-tab" novalidate>
+            <label for="login-identifier">Логин или email</label>
+            <input id="login-identifier" name="identifier" type="text" autocomplete="username" placeholder="Например, yana_01" required />
+            <label for="login-password">Пароль</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required />
+            <button class="primary-button" type="submit"><span>Войти в заметки</span><span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="login-message" aria-live="polite"></p>
+            <button class="auth-inline-button" id="forgot-password-button" type="button">Забыли пароль?</button>
+          </form>
+
+          <form class="auth-form" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required />
+            <label for="register-username">Логин</label>
+            <input id="register-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" placeholder="От 3 символов: латиница, цифры, _" required />
+            <label for="register-password">Пароль</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="Не менее 8 символов" required />
+            <label for="register-password-confirm">Подтвердите пароль</label>
+            <input id="register-password-confirm" name="password-confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="Повторите пароль" required />
+            <div class="captcha-wrap">
+              <div class="captcha-challenge">
+                <div><span class="captcha-kicker">ПРОВЕРКА</span><strong id="captcha-question">Задача появится здесь</strong></div>
+                <button class="captcha-refresh" id="captcha-refresh" type="button" aria-label="Получить новую задачу">↻</button>
+              </div>
+              <label for="captcha-answer">Ответ</label>
+              <input class="captcha-answer" id="captcha-answer" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Введите число" required />
+              <p class="captcha-status" id="captcha-status" aria-live="polite">Получаем задачу…</p>
+            </div>
+            <button class="primary-button" type="submit"><span>Создать аккаунт</span><span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="register-message" aria-live="polite"></p>
+            <p class="privacy-note">Создавая аккаунт, вы сможете хранить заметки в этом приложении.</p>
+          </form>
+
+          <form class="auth-form" id="password-reset-request-form" novalidate hidden>
+            <label for="password-reset-email">Email аккаунта</label>
+            <input id="password-reset-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required />
+            <button class="primary-button" type="submit"><span>Отправить ссылку</span><span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="password-reset-request-message" aria-live="polite"></p>
+            <button class="auth-inline-button" id="password-reset-request-back" type="button">← Вернуться ко входу</button>
+          </form>
+
+          <form class="auth-form" id="password-reset-complete-form" novalidate hidden>
+            <label for="password-reset-password">Новый пароль</label>
+            <input id="password-reset-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="Не менее 8 символов" required />
+            <label for="password-reset-confirmation">Повторите новый пароль</label>
+            <input id="password-reset-confirmation" name="password-confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="256" placeholder="Повторите пароль" required />
+            <button class="primary-button" type="submit"><span>Сохранить пароль</span><span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="password-reset-complete-message" aria-live="polite"></p>
+            <button class="auth-inline-button" id="password-reset-complete-back" type="button">← Вернуться ко входу</button>
+          </form>
+        </section>
+        <section class="landing-stats" aria-labelledby="public-stats-title">
+          <div class="stats-heading"><p class="section-label" id="public-stats-title">СТАТИСТИКА ПРИЛОЖЕНИЯ</p><span class="stats-live-dot" aria-hidden="true"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><strong id="public-users-count">—</strong><span>Пользователей</span></article>
+            <article class="stat-card"><strong id="public-notes-today">—</strong><span>Заметок сегодня</span></article>
+            <article class="stat-card"><strong id="public-notes-total">—</strong><span>Заметок всего</span></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="notes-view" id="notes-view" aria-label="Ваши заметки" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow"><span>ЛИЧНЫЙ АРХИВ</span><i></i><span id="note-count-label">0 ЗАМЕТОК</span></p></div>
+          <p class="workspace-caption">Создавайте, сохраняйте и находите<br />то, к чему хочется вернуться.</p>
+        </div>
+        <div class="notes-layout">
+          <aside class="notes-sidebar" aria-label="Список заметок">
+            <div class="sidebar-heading">
+              <div><p class="section-label">ВАШИ ЗАМЕТКИ</p><span class="notes-count" id="notes-count">0 записей</span></div>
+              <div class="sidebar-actions">
+                <button class="new-note-button" id="new-note-button" type="button" aria-label="Создать заметку"><span aria-hidden="true">+</span><span class="new-note-label">Новая</span></button>
+                <button class="note-tools-toggle" id="note-tools-toggle" type="button" aria-label="Показать поиск и сортировку" aria-controls="note-tools-panel" aria-expanded="false"><span aria-hidden="true">⌕</span><span>Фильтр</span></button>
+              </div>
+            </div>
+            <div class="note-tools" id="note-tools-panel" hidden>
+              <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Поиск по заметкам</span><input id="note-search" type="search" placeholder="Найти заметку" /></label>
+              <div class="created-filter">
+                <div class="filter-settings">
+                  <div class="filter-settings-heading"><span>СОРТИРОВКА И ДАТЫ</span><span id="date-filter-label">Все даты</span></div>
+                  <div class="sort-control">
+                    <label for="note-sort">СОРТИРОВКА</label>
+                    <select id="note-sort">
+                      <option value="updated-desc">По изменению · новые</option>
+                      <option value="created-desc">По созданию · новые</option>
+                      <option value="created-asc">По созданию · старые</option>
+                      <option value="title-asc">Название · А—Я</option>
+                      <option value="title-desc">Название · Я—А</option>
+                    </select>
+                  </div>
+                  <div class="date-filters">
+                    <label for="created-from">С<input id="created-from" type="date" /></label>
+                    <label for="created-to">По<input id="created-to" type="date" /></label>
+                    <button id="clear-date-filter" type="button">Сбросить даты</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="note-list" id="note-list"></div>
+            <p class="sidebar-footnote">Ваши заметки видны только в вашем аккаунте.</p>
+          </aside>
+
+          <section class="editor-panel" aria-label="Редактор заметки">
+            <div class="editor-empty" id="editor-empty">
+              <div class="empty-mark" aria-hidden="true">✳</div>
+              <p class="section-label">ВАШЕ ПРОСТРАНСТВО</p>
+              <h2>Пока здесь тихо.</h2>
+              <p>Создайте первую заметку —<br />мы сохраним её для вас.</p>
+              <button class="secondary-button" id="empty-create-button" type="button">Написать заметку <span aria-hidden="true">↗</span></button>
+            </div>
+            <form class="note-editor" id="note-editor" hidden>
+              <div class="editor-toolbar"><button class="mobile-list-button" id="mobile-list-button" type="button">← Список заметок</button><span class="saved-indicator" id="saved-indicator"><i></i> ЛОКАЛЬНОЕ ХРАНЕНИЕ</span><button class="delete-button" id="delete-note-button" type="button">Удалить <span aria-hidden="true">×</span></button></div>
+              <label class="sr-only" for="note-title">Заголовок заметки</label>
+              <input class="note-title-input" id="note-title" type="text" maxlength="120" placeholder="Без названия" />
+              <label class="sr-only" for="note-body">Текст заметки</label>
+              <textarea class="note-body-input" id="note-body" maxlength="40000" placeholder="Запишите всё, что хочется сохранить…"></textarea>
+              <details class="attachments-panel" id="attachments-panel" aria-labelledby="attachments-title" hidden>
+                <summary class="editor-disclosure-summary" id="attachments-title"><span>ФАЙЛЫ К ЗАМЕТКЕ</span></summary>
+                <div class="editor-disclosure-content">
+                  <div class="attachments-panel-head">
+                  <p class="attachments-help" id="attachments-help"></p>
+                  <button class="attachment-add-button" id="attachment-add-button" type="button" hidden>Прикрепить файл <span aria-hidden="true">+</span></button>
+                  <input id="attachment-input" type="file" hidden />
+                  </div>
+                  <ul class="attachment-list" id="attachment-list" aria-live="polite"></ul>
+                  <p class="attachments-message" id="attachments-message" aria-live="polite"></p>
+                </div>
+              </details>
+              <details class="share-panel" id="share-panel" aria-label="Доступ по ссылке" hidden>
+                <summary class="editor-disclosure-summary share-disclosure-summary"><span class="share-kicker">ОБЩИЙ ДОСТУП</span><span class="share-status" id="share-status">Ссылка не создана</span></summary>
+                <div class="editor-disclosure-content">
+                  <div class="share-panel-head">
+                  <button class="share-create-button" id="share-create-button" type="button">Создать ссылку <span aria-hidden="true">↗</span></button>
+                  </div>
+                  <p class="share-help">Любой, у кого есть ссылка, сможет читать заметку и скачивать прикреплённые файлы.</p>
+                  <div class="share-link-row" id="share-link-row" hidden>
+                    <label class="sr-only" for="share-link">Ссылка на заметку</label>
+                    <input id="share-link" type="url" readonly />
+                    <button class="share-copy-button" id="share-copy-button" type="button">Копировать</button>
+                    <button class="share-revoke-button" id="share-revoke-button" type="button">Отключить</button>
+                  </div>
+                  <p class="share-message" id="share-message" aria-live="polite"></p>
+                </div>
+              </details>
+              <div class="editor-footer"><span id="updated-at">Новая заметка</span><button class="save-button" id="save-note-button" type="submit">Сохранить <span aria-hidden="true">↗</span></button></div>
+              <p class="editor-message" id="editor-message" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+        <section class="personal-stats" aria-labelledby="personal-stats-title">
+          <div class="stats-heading"><p class="section-label" id="personal-stats-title">МОЯ СТАТИСТИКА</p></div>
+          <div class="stats-grid">
+            <article class="stat-card"><strong id="personal-notes-total">—</strong><span>Мои заметки</span></article>
+            <article class="stat-card"><strong id="personal-notes-today">—</strong><span>Создано сегодня</span></article>
+            <article class="stat-card"><strong id="personal-notes-edited">—</strong><span>Редактировано сегодня</span></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="account-view" id="account-view" aria-labelledby="account-title" hidden>
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow"><span>ВАШ АККАУНТ</span><i></i><span>ФАЙЛЫ И ХРАНИЛИЩЕ</span></p>
+            <h1 class="account-title" id="account-title">Настройки аккаунта</h1>
+          </div>
+          <button class="secondary-button account-back-button" id="account-back-button" type="button">← К заметкам</button>
+        </div>
+        <section class="account-panel" aria-labelledby="account-files-title">
+          <div class="account-panel-heading">
+            <div>
+              <p class="section-label">МОИ ФАЙЛЫ</p>
+              <h2 id="account-files-title">Хранилище вложений</h2>
+              <p class="account-panel-copy">Файлы во всех заметках используют общий лимит 50 МБ. Удаление файла освободит место.</p>
+            </div>
+            <button class="quiet-button" id="account-files-refresh" type="button">Обновить ↻</button>
+          </div>
+          <div class="account-storage-summary">
+            <div class="account-storage-label"><span>ЗАНЯТО</span><strong id="account-storage-used">0 Б из 50 МБ</strong></div>
+            <div class="account-storage-track" id="account-storage-track" role="progressbar" aria-label="Использование лимита файлов" aria-valuemin="0" aria-valuemax="52428800" aria-valuenow="0"><span id="account-storage-fill"></span></div>
+          </div>
+          <p class="account-message" id="account-message" aria-live="polite"></p>
+          <ul class="account-file-list" id="account-file-list" aria-live="polite"></ul>
+        </section>
+      </section>
+
+      <section class="admin-view" id="admin-view" aria-labelledby="admin-title" hidden>
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow"><span>УПРАВЛЕНИЕ ДОСТУПОМ</span><i></i><span id="admin-user-count">0 ПОЛЬЗОВАТЕЛЕЙ</span></p>
+            <h1 class="admin-title" id="admin-title">Пользователи</h1>
+          </div>
+          <button class="secondary-button admin-back-button" id="admin-back-button" type="button">← К заметкам</button>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-heading">
+            <div><p class="section-label">АККАУНТЫ</p><p class="admin-panel-copy">Управляйте доступом, вложениями и лимитом заметок.</p></div>
+            <button class="quiet-button" id="admin-refresh-button" type="button">Обновить ↻</button>
+          </div>
+          <section class="admin-weekly-limit" aria-labelledby="weekly-note-limit-label">
+            <div>
+              <p class="section-label">ЛИМИТЫ</p>
+              <label class="admin-weekly-limit-label" id="weekly-note-limit-label" for="weekly-note-limit">Заметок на пользователя за 7-дневный период</label>
+              <p class="admin-weekly-limit-copy">Период отсчитывается от даты регистрации. Суперадминистратор не ограничен; 0 отключает лимит.</p>
+            </div>
+            <div class="admin-weekly-limit-control">
+              <input id="weekly-note-limit" type="number" min="0" max="100000" step="1" value="100" inputmode="numeric" />
+              <button class="admin-action-button" id="save-weekly-note-limit" type="button">Сохранить</button>
+            </div>
+          </section>
+          <div class="admin-sort-control">
+            <label for="admin-user-sort">СОРТИРОВКА</label>
+            <select id="admin-user-sort">
+              <option value="joined-desc">Регистрация · новые</option>
+              <option value="joined-asc">Регистрация · старые</option>
+              <option value="username-asc">Логин · А—Я</option>
+              <option value="username-desc">Логин · Я—А</option>
+              <option value="country-asc">Страна · А—Я</option>
+              <option value="active-first">Сначала активные</option>
+              <option value="banned-first">Сначала заблокированные</option>
+            </select>
+          </div>
+          <div class="admin-user-list" id="admin-user-list" aria-live="polite"></div>
+          <p class="admin-message" id="admin-message" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>ЛИЧНЫЕ ЗАМЕТКИ</span><span>ВАШИ МЫСЛИ. ВАШЕ ПРОСТРАНСТВО.</span><span class="site-copyright">code by -=DeS=-</span></footer>
+  </body>
+</html>

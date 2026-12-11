@@ -537,7 +537,10 @@ public final class MainActivity extends Activity {
         if (selected == null) { renderNotes(); return; }
         screen = "editor";
         beginPage("Заметка", true);
-        page.addView(button("← К списку заметок", () -> { saveCurrentLocal(); renderNotes(); }));
+        LinearLayout editorNavigation = row();
+        editorNavigation.addView(button("← К списку заметок", () -> { saveCurrentLocal(); renderNotes(); }));
+        editorNavigation.addView(dangerButton("Удалить", this::confirmDeleteNote));
+        page.addView(editorNavigation);
         addText(page, "Создано " + dateTime(selected.createdAt) + "\nИзменено " + dateTime(selected.updatedAt) + syncMark(selected), 11, MUTED);
         titleInput = input("Заголовок заметки");
         titleInput.setText(selected.title);
@@ -546,10 +549,9 @@ public final class MainActivity extends Activity {
         bodyInput.setGravity(Gravity.TOP | Gravity.START);
         bodyInput.setText(selected.body);
         page.addView(titleInput); page.addView(bodyInput);
-        LinearLayout actions = row();
-        actions.addView(button("Сохранить", this::saveCurrentAndSync));
-        actions.addView(dangerButton("Удалить", this::confirmDeleteNote));
-        page.addView(actions);
+        Button saveButton = button("Сохранить", this::saveCurrentAndSync);
+        saveButton.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
+        page.addView(saveButton);
 
         Button attachmentToggle = compactButton(attachmentsExpanded ? "ФАЙЛЫ К ЗАМЕТКЕ  ▲" : "ФАЙЛЫ К ЗАМЕТКЕ  ▼", () -> {
             saveCurrentLocal(); attachmentsExpanded = !attachmentsExpanded; renderEditor();

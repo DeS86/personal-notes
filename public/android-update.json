@@ -1,1 +1,1 @@
-{"versionCode":9,"versionName":"1.8.0","minimumSdk":26,"apkFile":"personal-notes-android-v1.8.0.apk","sha256":"b42949008cffc4d989b3bca7ead61cfe6644a2d2056b95016d19c6276307cd29","releaseNotes":"Кнопка «Удалить» размещена рядом с кнопкой списка заметок. Кнопка «Сохранить» растянута на всю ширину редактора."}
+{"minimumSdk":26,"apkFile":"personal-notes-android-v1.9.0.apk","versionName":"1.9.0","sha256":"dce3a84bcae08ce3231b89f5f1fac809c805a6233a21592de009dae30e6eb43f","releaseNotes":"Исправлено переполнение кнопок и элементов управления на узких экранах.","versionCode":10}

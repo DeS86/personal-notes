@@ -241,8 +241,10 @@ public final class MainActivity extends Activity {
         page.addView(button("Проверить обновления приложения", this::checkForAppUpdate));
         addSpace(page, 14);
         LinearLayout tabs = row();
-        tabs.addView(button("Войти", () -> renderAuth(false, "")));
-        tabs.addView(button("Регистрация", () -> renderAuth(true, "")));
+        Button loginTab = button("Войти", () -> renderAuth(false, ""));
+        Button registerTab = button("Регистрация", () -> renderAuth(true, ""));
+        setEqualRowButton(loginTab); setEqualRowButton(registerTab);
+        tabs.addView(loginTab); tabs.addView(registerTab);
         page.addView(tabs);
         addSpace(page, 12);
         if (register) renderRegistrationForm(); else renderLoginForm();
@@ -393,6 +395,8 @@ public final class MainActivity extends Activity {
                             LinearLayout item = row();
                             TextView label = addText(item, file.optString("originalName") + " · " + formatBytes(file.optLong("sizeBytes")), 12, MUTED);
                             label.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+                            label.setMaxLines(2);
+                            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
                             item.addView(button("Скачать", () -> downloadSharedAttachment(file)));
                             page.addView(item);
                         }
@@ -538,8 +542,12 @@ public final class MainActivity extends Activity {
         screen = "editor";
         beginPage("Заметка", true);
         LinearLayout editorNavigation = row();
-        editorNavigation.addView(button("← К списку заметок", () -> { saveCurrentLocal(); renderNotes(); }));
-        editorNavigation.addView(dangerButton("Удалить", this::confirmDeleteNote));
+        Button backButton = button("← Заметки", () -> { saveCurrentLocal(); renderNotes(); });
+        Button deleteButton = dangerButton("Удалить", this::confirmDeleteNote);
+        setEqualRowButton(backButton);
+        setEqualRowButton(deleteButton);
+        editorNavigation.addView(backButton);
+        editorNavigation.addView(deleteButton);
         page.addView(editorNavigation);
         addText(page, "Создано " + dateTime(selected.createdAt) + "\nИзменено " + dateTime(selected.updatedAt) + syncMark(selected), 11, MUTED);
         titleInput = input("Заголовок заметки");
@@ -580,11 +588,14 @@ public final class MainActivity extends Activity {
         List<LocalStore.Attachment> files = store.attachments(selected.localId);
         if (files.isEmpty()) addText(panel, "Файлов пока нет.", 12, MUTED);
         for (LocalStore.Attachment file : files) {
-            LinearLayout item = row();
-            TextView info = addText(item, file.displayName + " · " + formatBytes(file.sizeBytes) + ("CLEAN".equals(file.syncState) ? "" : " · ждёт синхронизации"), 12, TEXT);
-            info.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
-            item.addView(button("Скачать", () -> exportAttachment(file)));
-            item.addView(button("Удалить", () -> deleteAttachment(file)));
+            LinearLayout item = column();
+            addText(item, file.displayName + " · " + formatBytes(file.sizeBytes) + ("CLEAN".equals(file.syncState) ? "" : " · ждёт синхронизации"), 12, TEXT);
+            LinearLayout actions = row();
+            Button download = button("Скачать", () -> exportAttachment(file));
+            Button remove = button("Удалить", () -> deleteAttachment(file));
+            setEqualRowButton(download); setEqualRowButton(remove);
+            actions.addView(download); actions.addView(remove);
+            item.addView(actions);
             panel.addView(item);
         }
         page.addView(panel);
@@ -752,8 +763,10 @@ public final class MainActivity extends Activity {
             addText(card, "Заметка: " + (note == null || note.title.trim().isEmpty() ? "Без названия" : note.title)
                     + " · " + formatBytes(file.sizeBytes) + " · " + dateTime(file.uploadedAt), 11, MUTED);
             LinearLayout actions = row();
-            actions.addView(button("Скачать", () -> exportAttachment(file)));
-            actions.addView(button("Удалить", () -> deleteAccountFile(file)));
+            Button download = button("Скачать", () -> exportAttachment(file));
+            Button remove = button("Удалить", () -> deleteAccountFile(file));
+            setEqualRowButton(download); setEqualRowButton(remove);
+            actions.addView(download); actions.addView(remove);
             card.addView(actions);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(8);
@@ -855,8 +868,10 @@ public final class MainActivity extends Activity {
                     + " · Последний IP: " + user.optString("lastLoginIP", "—"), 10, MUTED);
             LinearLayout actions = row();
             if (!"superadmin".equals(user.optString("role")) && id != account.optLong("id")) {
-                actions.addView(button(banned ? "Снять бан" : "Забанить", () -> changeBan(id, banned)));
-                actions.addView(button(user.optBoolean("canUploadFiles") ? "Запретить файлы" : "Разрешить файлы", () -> changeFileAccess(id, user.optBoolean("canUploadFiles"))));
+                Button ban = button(banned ? "Снять бан" : "Забанить", () -> changeBan(id, banned));
+                Button files = button(user.optBoolean("canUploadFiles") ? "Запретить файлы" : "Разрешить файлы", () -> changeFileAccess(id, user.optBoolean("canUploadFiles")));
+                setEqualRowButton(ban); setEqualRowButton(files);
+                actions.addView(ban); actions.addView(files);
             }
             card.addView(actions);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.bottomMargin = dp(8); target.addView(card, lp);
@@ -1190,6 +1205,14 @@ public final class MainActivity extends Activity {
         params.bottomMargin = dp(5);
         view.setLayoutParams(params);
         return view;
+    }
+
+    private void setEqualRowButton(Button view) {
+        view.setTextSize(12);
+        view.setSingleLine(true);
+        view.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        view.setPadding(dp(5), dp(6), dp(5), dp(6));
+        view.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private Button dangerButton(String label, Runnable action) {

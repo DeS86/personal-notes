@@ -249,7 +249,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .share-panel { margin: 17px 0 0; padding: 0; border: 1px solid var(--line); background: rgba(50, 50, 50, .12); }
 .attachments-panel { margin: 17px 0 0; padding: 0; border: 1px solid var(--line); background: rgba(50, 50, 50, .08); }
 .attachments-panel[hidden] { display: none; }
-.editor-disclosure-summary { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; color: var(--muted); font: 8px var(--mono); letter-spacing: .1em; cursor: pointer; list-style: none; }
+.editor-disclosure-summary { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 11px; color: var(--muted); font: 7px var(--mono); letter-spacing: .1em; cursor: pointer; list-style: none; }
 .editor-disclosure-summary::-webkit-details-marker { display: none; }
 .editor-disclosure-summary::after { content: '+'; flex: 0 0 auto; color: var(--soft); font: 15px/1 var(--mono); letter-spacing: 0; }
 .editor-disclosure-summary:hover { color: var(--text); }
@@ -447,7 +447,7 @@ details[open] > .editor-disclosure-summary::after { content: '−'; }
   .note-editor { min-height: 420px; padding: 16px 16px 13px; }
   .share-panel { margin-top: 13px; }
   .attachments-panel { margin-top: 13px; }
-  .editor-disclosure-summary { min-height: 39px; padding-inline: 10px; font-size: 7px; }
+  .editor-disclosure-summary { min-height: 31px; padding-inline: 9px; font-size: 6px; }
   .share-disclosure-summary { min-height: 44px; }
   .editor-disclosure-content { padding: 0 10px 7px; }
   .attachments-panel-head { align-items: flex-start; }

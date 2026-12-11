@@ -538,13 +538,13 @@ public final class MainActivity extends Activity {
         actions.addView(dangerButton("Удалить", this::confirmDeleteNote));
         page.addView(actions);
 
-        Button attachmentToggle = button(attachmentsExpanded ? "ФАЙЛЫ К ЗАМЕТКЕ  ▲" : "ФАЙЛЫ К ЗАМЕТКЕ  ▼", () -> {
+        Button attachmentToggle = compactButton(attachmentsExpanded ? "ФАЙЛЫ К ЗАМЕТКЕ  ▲" : "ФАЙЛЫ К ЗАМЕТКЕ  ▼", () -> {
             saveCurrentLocal(); attachmentsExpanded = !attachmentsExpanded; renderEditor();
         });
         page.addView(attachmentToggle);
         if (attachmentsExpanded) renderAttachments();
 
-        Button shareToggle = button(shareExpanded ? "ОБЩИЙ ДОСТУП  ▲" : "ОБЩИЙ ДОСТУП  ▼", () -> {
+        Button shareToggle = compactButton(shareExpanded ? "ОБЩИЙ ДОСТУП  ▲" : "ОБЩИЙ ДОСТУП  ▼", () -> {
             saveCurrentLocal(); shareExpanded = !shareExpanded; renderEditor();
         });
         page.addView(shareToggle);
@@ -1176,6 +1176,15 @@ public final class MainActivity extends Activity {
         background.setCornerRadius(dp(8));
         background.setStroke(dp(1), 0xffb83a42);
         view.setBackground(background);
+        return view;
+    }
+
+    private Button compactButton(String label, Runnable action) {
+        Button view = button(label, action);
+        view.setTextSize(11);
+        view.setMinHeight(dp(36));
+        view.setMinimumHeight(dp(36));
+        view.setPadding(dp(10), dp(3), dp(10), dp(3));
         return view;
     }
 

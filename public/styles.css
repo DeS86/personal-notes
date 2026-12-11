@@ -294,8 +294,8 @@ details[open] > .editor-disclosure-summary::after { content: '−'; }
 .mobile-list-button { display: none; }
 .saved-indicator { display: flex; align-items: center; gap: 7px; font-size: 8px; }
 .saved-indicator i { width: 5px; height: 5px; border-radius: 50%; background: #727272; }
-.delete-button { padding: 6px 0 6px 8px; border: 0; background: none; color: var(--muted); font-size: 10px; cursor: pointer; }
-.delete-button:hover { color: #aeaeae; }
+.delete-button { padding: 6px 0 6px 8px; border: 0; background: none; color: #e05252; font-size: 10px; cursor: pointer; }
+.delete-button:hover { color: #ff7373; }
 .delete-button span { margin-left: 7px; font-size: 16px; }
 .note-title-input { width: 100%; margin-top: 28px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: clamp(26px, 4vw, 42px); font-weight: 500; letter-spacing: -.06em; }
 .note-title-input::placeholder { color: #565656; }

@@ -59,6 +59,7 @@ public final class MainActivity extends Activity {
     private static final int ALLOW_UPDATE_INSTALL = 4103;
     private static final int MAX_FILE_BYTES = 10 * 1024 * 1024;
     private static final long MAX_UPDATE_BYTES = 80L * 1024 * 1024;
+    private static final long AUTOMATIC_UPDATE_CHECK_INTERVAL = 12L * 60 * 60 * 1000;
     private static final long MAX_ACCOUNT_BYTES = 50L * 1024 * 1024;
     private static final int BG = 0xff0b0b0b;
     private static final int SURFACE = 0xff171717;
@@ -107,6 +108,9 @@ public final class MainActivity extends Activity {
         readResetLink(getIntent());
         readSharedLink(getIntent());
         initializeSession();
+        if (sharedToken.isEmpty() && resetToken.isEmpty()) {
+            main.postDelayed(this::checkForAppUpdateAutomatically, 1800);
+        }
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -531,7 +535,7 @@ public final class MainActivity extends Activity {
         page.addView(titleInput); page.addView(bodyInput);
         LinearLayout actions = row();
         actions.addView(button("Сохранить", this::saveCurrentAndSync));
-        actions.addView(button("Удалить", this::confirmDeleteNote));
+        actions.addView(dangerButton("Удалить", this::confirmDeleteNote));
         page.addView(actions);
 
         Button attachmentToggle = button(attachmentsExpanded ? "ФАЙЛЫ К ЗАМЕТКЕ  ▲" : "ФАЙЛЫ К ЗАМЕТКЕ  ▼", () -> {
@@ -931,7 +935,19 @@ public final class MainActivity extends Activity {
     }
 
     private void checkForAppUpdate() {
-        showMessage("Проверяю наличие обновлений…");
+        checkForAppUpdate(true);
+    }
+
+    private void checkForAppUpdateAutomatically() {
+        long now = System.currentTimeMillis();
+        long lastCheck = preferences.getLong("last_automatic_update_check", 0L);
+        if (now - lastCheck < AUTOMATIC_UPDATE_CHECK_INTERVAL) return;
+        preferences.edit().putLong("last_automatic_update_check", now).apply();
+        checkForAppUpdate(false);
+    }
+
+    private void checkForAppUpdate(boolean showStatus) {
+        if (showStatus) showMessage("Проверяю наличие обновлений…");
         io.execute(() -> {
             try {
                 JSONObject release = fetchUpdateManifest();
@@ -942,11 +958,11 @@ public final class MainActivity extends Activity {
                 if (latest <= 0 || !apkName.matches("personal-notes-android-v[0-9]+\\.[0-9]+\\.[0-9]+\\.apk") || !hash.matches("[a-f0-9]{64}"))
                     throw new IllegalStateException("Сервер обновлений вернул неверные данные.");
                 if (latest <= installed) {
-                    main.post(() -> showMessage("Установлена последняя версия приложения."));
+                    if (showStatus) main.post(() -> showMessage("Установлена последняя версия приложения."));
                     return;
                 }
-                main.post(() -> promptAppUpdate(release));
-            } catch (Exception e) { main.post(() -> showError(e)); }
+                main.post(() -> { if (!isFinishing()) promptAppUpdate(release); });
+            } catch (Exception e) { if (showStatus) main.post(() -> showError(e)); }
         });
     }
 
@@ -1149,6 +1165,17 @@ public final class MainActivity extends Activity {
         params.rightMargin = dp(6);
         params.bottomMargin = dp(5);
         view.setLayoutParams(params);
+        return view;
+    }
+
+    private Button dangerButton(String label, Runnable action) {
+        Button view = button(label, action);
+        view.setTextColor(0xffffdddd);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(0xff4a2023);
+        background.setCornerRadius(dp(8));
+        background.setStroke(dp(1), 0xffb83a42);
+        view.setBackground(background);
         return view;
     }
 

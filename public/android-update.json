@@ -1,1 +1,1 @@
-{"minimumSdk":26,"apkFile":"personal-notes-android-v1.9.0.apk","versionName":"1.9.0","sha256":"dce3a84bcae08ce3231b89f5f1fac809c805a6233a21592de009dae30e6eb43f","releaseNotes":"Исправлено переполнение кнопок и элементов управления на узких экранах.","versionCode":10}
+{"versionCode":11,"apkFile":"personal-notes-android-v1.9.1.apk","releaseNotes":"Добавлен горизонтальный разделитель между кнопками сохранения и вложений.","versionName":"1.9.1","minimumSdk":26,"sha256":"7621cf2b4dc620fe21ce1def35327908f6cbf42f0405b9dc93dc96cd25752e31"}

@@ -561,6 +561,13 @@ public final class MainActivity extends Activity {
         saveButton.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         page.addView(saveButton);
 
+        View editorSectionDivider = new View(this);
+        editorSectionDivider.setBackgroundColor(LINE);
+        LinearLayout.LayoutParams editorDividerParams = new LinearLayout.LayoutParams(-1, dp(1));
+        editorDividerParams.topMargin = dp(10);
+        editorDividerParams.bottomMargin = dp(10);
+        page.addView(editorSectionDivider, editorDividerParams);
+
         Button attachmentToggle = compactButton(attachmentsExpanded ? "ФАЙЛЫ К ЗАМЕТКЕ  ▲" : "ФАЙЛЫ К ЗАМЕТКЕ  ▼", () -> {
             saveCurrentLocal(); attachmentsExpanded = !attachmentsExpanded; renderEditor();
         });
